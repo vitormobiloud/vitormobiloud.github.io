@@ -21,23 +21,23 @@ th{text-align:left;padding-right:12px;vertical-align:top}
 <p><a href="/gis-test/">Markup button variant</a> · <a href="/gis-test/js/">JavaScript button variant</a></p>
 <script>
   var clientId = '820612843040-c6blv2hiag7tod4kimg8mm9o39oqskok.apps.googleusercontent.com';
-  var status = document.getElementById('status');
+  var statusLine = document.getElementById('status');
   function start() {
     google.accounts.id.initialize({
       client_id: clientId, auto_select: false, cancel_on_tap_outside: false,
       callback: function (response) {
-        status.textContent = 'Google handed a token to the page.';
+        statusLine.textContent = 'Google handed a token to the page.';
         showGoogleResult(response, { clientId: clientId, nonce: null });
       }
     });
     var button = document.getElementById('google');
     button.disabled = false;
-    status.textContent = 'Ready. Tap the button.';
+    statusLine.textContent = 'Ready. Tap the button.';
     button.addEventListener('click', function () {
-      status.textContent = 'Asked Google to show its sign-in (prompt).';
+      statusLine.textContent = 'Asked Google to show its sign-in (prompt).';
       google.accounts.id.prompt(function (note) {
-        if (note && note.isNotDisplayed && note.isNotDisplayed()) { status.textContent = 'Google did not show its card: ' + note.getNotDisplayedReason(); }
-        else if (note && note.isSkippedMoment && note.isSkippedMoment()) { status.textContent = 'Google skipped its card: ' + note.getSkippedReason(); }
+        if (note && note.isNotDisplayed && note.isNotDisplayed()) { statusLine.textContent = 'Google did not show its card: ' + note.getNotDisplayedReason(); }
+        else if (note && note.isSkippedMoment && note.isSkippedMoment()) { statusLine.textContent = 'Google skipped its card: ' + note.getSkippedReason(); }
       });
     });
   }
