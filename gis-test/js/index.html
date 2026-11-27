@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIS pop-up sign-in test (JS)</title>
+<style>body{font:16px/1.5 -apple-system,system-ui,sans-serif;margin:0;padding:24px 16px;max-width:640px}th{text-align:left;padding-right:12px;vertical-align:top}#result{margin-top:24px;padding:16px;border:1px solid #ccc;border-radius:12px}</style>
+<script src="/gis-test/result.js"></script>
+</head><body>
+<h1>Sign in (JavaScript setup)</h1>
+<p>google.accounts.id.initialize with a callback function and a nonce, then renderButton.</p>
+<div id="button"></div>
+<div id="result" hidden></div>
+<p><a href="/gis-test/">Markup setup variant</a></p>
+<script>
+  var clientId = '820612843040-c6blv2hiag7tod4kimg8mm9o39oqskok.apps.googleusercontent.com';
+  var nonce = 'n-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  function start() {
+    google.accounts.id.initialize({
+      client_id: clientId, ux_mode: 'popup', nonce: nonce, auto_select: false,
+      callback: function (response) { showGoogleResult(response, { clientId: clientId, nonce: nonce }); }
+    });
+    google.accounts.id.renderButton(document.getElementById('button'),
+      { type: 'standard', theme: 'filled_blue', size: 'large', text: 'signin_with', width: 320 });
+  }
+</script>
+<script src="https://accounts.google.com/gsi/client" async onload="start()"></script>
+</body></html>

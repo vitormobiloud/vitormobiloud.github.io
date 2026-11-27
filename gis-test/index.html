@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIS pop-up sign-in test</title>
+<style>body{font:16px/1.5 -apple-system,system-ui,sans-serif;margin:0;padding:24px 16px;max-width:640px}th{text-align:left;padding-right:12px;vertical-align:top}#result{margin-top:24px;padding:16px;border:1px solid #ccc;border-radius:12px}</style>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="/gis-test/result.js"></script>
+<script>function handleCredential(response) { showGoogleResult(response, { clientId: '820612843040-c6blv2hiag7tod4kimg8mm9o39oqskok.apps.googleusercontent.com', nonce: '' }); }</script>
+</head><body>
+<h1>Sign in</h1>
+<p>Google Identity Services in pop-up mode, set up with markup (the same way backcountry.com/login does it).</p>
+<div id="g_id_onload" data-client_id="820612843040-c6blv2hiag7tod4kimg8mm9o39oqskok.apps.googleusercontent.com" data-context="signin" data-ux_mode="popup"
+     data-callback="handleCredential" data-nonce="" data-auto_prompt="false"></div>
+<div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline"
+     data-text="continue_with" data-size="large" data-logo_alignment="left" data-width="320"></div>
+<div id="result" hidden></div>
+<p><a href="/gis-test/js/">JavaScript setup variant</a></p>
+</body></html>
